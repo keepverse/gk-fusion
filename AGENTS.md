@@ -3,10 +3,7 @@
 The Plants vs. Zombies Fusion integration: the injector, its loader hosts, the
 launcher, and the live-game tooling. **Public.**
 
-The binding rules for every Keepverse repository are in the workspace root:
-`../AGENTS.md` (loaded automatically for any agent working inside this folder).
-Docs live in `../docs/`. This file is emitted by kvsplit; change its template in
-`tools/kvsplit/rules/templates/`, not here.
+Workspace rules: `../AGENTS.md`. Docs: `../docs/`.
 
 ## Rules specific to this repo
 
@@ -35,7 +32,3 @@ Docs live in `../docs/`. This file is emitted by kvsplit; change its template in
 dotnet build src/FusionRpg.Injector.MelonLoader
 python tools/debug-mcp/cli.py <tool> --json '{}'   # live inspection without MCP
 ```
-
-## Status
-
-Empty; not staged yet.
