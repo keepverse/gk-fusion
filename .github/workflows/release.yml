@@ -83,6 +83,12 @@ jobs:
           repository: keepverse/gk-workflow
           path: gk-workflow
 
+      - name: Checkout gk-vcmi (the asset bridge FusionRpg.Server compiles against)
+        uses: actions/checkout@v4
+        with:
+          repository: keepverse/gk-vcmi
+          path: gk-vcmi
+
       # gk-data is PRIVATE and stays private. The generated-seed guard and the guard runner both
       # read it, so an absent token is a named refusal that throws BEFORE any guard runs — the job
       # fails closed rather than passing a subset of its declared coverage while reporting the whole
