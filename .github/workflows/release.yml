@@ -90,16 +90,16 @@ jobs:
           path: gk-vcmi
 
       # gk-data is PRIVATE and stays private. The generated-seed guard and the guard runner both
-      # read it, so an absent token is a named refusal that throws BEFORE any guard runs — the job
+      # read it, so an absent key is a named refusal that throws BEFORE any guard runs — the job
       # fails closed rather than passing a subset of its declared coverage while reporting the whole
       # list. This is gk-core/ci.yml's gate, carried unchanged rather than reworded.
-      - name: Refuse without the private-content token
+      - name: Refuse without the private-content key
         shell: pwsh
         env:
-          TOKEN: ${{ secrets.KEEPVERSE_DATA_TOKEN }}
+          DATA_KEY: ${{ secrets.KEEPVERSE_DATA_SSH_KEY }}
         run: |
-          if ([string]::IsNullOrWhiteSpace($env:TOKEN)) {
-            throw ("this release needs secrets.KEEPVERSE_DATA_TOKEN to check out the private gk-data " +
+          if ([string]::IsNullOrWhiteSpace($env:DATA_KEY)) {
+            throw ("this release needs secrets.KEEPVERSE_DATA_SSH_KEY to check out the private gk-data " +
                    "pack. The guard catalog reads gk-data/packs/fusion/data/**. This gate fails closed " +
                    "rather than skipping it.")
           }
@@ -108,7 +108,9 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: keepverse/gk-data
-          token: ${{ secrets.KEEPVERSE_DATA_TOKEN }}
+          # A read-only deploy key of gk-data: it opens that one repository and cannot push.
+          ssh-key: ${{ secrets.KEEPVERSE_DATA_SSH_KEY }}
+          persist-credentials: false
           path: gk-data
 
       # The standing refusal for the class of defect the split left in this file, running INSIDE the
