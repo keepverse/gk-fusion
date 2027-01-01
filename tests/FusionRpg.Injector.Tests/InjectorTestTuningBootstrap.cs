@@ -41,9 +41,9 @@ internal static class InjectorTestTuningBootstrap
         File.ReadAllText(Path.Combine(CoreRoot(), "data", "tuning", file));
 
     // ── workspace roots ───────────────────────────────────────────────────────────────────────────
-    // The split moved gk-data/packs/fusion/data/seed and gk-data/packs/fusion/data/generated into a gk-data pack and left gk-core/data/tuning in
+    // The split moved gk-data/packs/sunpetal/data/seed and gk-data/packs/sunpetal/data/generated into a gk-data pack and left gk-core/data/tuning in
     // gk-core, so ONE repo root no longer answers for both. Before the split FindRepoRoot() was
-    // correct for every read above; after it, the gk-data/packs/fusion/data/seed reads pointed into gk-core and threw.
+    // correct for every read above; after it, the gk-data/packs/sunpetal/data/seed reads pointed into gk-core and threw.
     // That is not a cosmetic path problem. This is a [ModuleInitializer]: it runs at ASSEMBLY LOAD,
     // so one unresolvable file failed every test in every assembly that links this file.
     // FusionRpg.Core.ClassSystem.Tests measured 238 of 238 red in the workspace with gk-data

@@ -2,7 +2,7 @@
 
 Resolver contract: tasks/keepverse-split-plan.md "Resolver contract". Before the Keepverse split all
 of them are the legacy repo root. After it, content is a gk-data pack (which mirrors the legacy repo
-layout, so `gk-data/packs/fusion/data/seed/...` literals stay valid), core is gk-core, fusion is
+layout, so `gk-data/packs/sunpetal/data/seed/...` literals stay valid), core is gk-core, fusion is
 gk-fusion, forge is gk-forge, web is gk-web, authored content is gk-content, and workspace is the
 Keepverse root that holds docs/ and tasks/.
 
@@ -13,7 +13,7 @@ you find it" loop that reaches for them fails. gk-content is a sibling too, and 
 file, so nothing else refers to it and its absence is invisible until a path asks for it.
 
 Order: the KEEPVERSE_*_ROOT environment override wins; otherwise walk up from `start` (default: this
-file) to the first legacy repo (FusionRpg.slnx next to gk-data/packs/fusion/data/seed/) or Keepverse workspace (gk-core/
+file) to the first legacy repo (FusionRpg.slnx next to gk-data/packs/sunpetal/data/seed/) or Keepverse workspace (gk-core/
 next to gk-data/). Nothing found raises; a root is never guessed.
 
 THIS MODULE HAS FOUR IMPLEMENTATIONS and they are one contract, not four:
@@ -59,7 +59,7 @@ def _layout(start: Path) -> tuple[str, Path]:
     left a repository's generator inputs where the generator is. So a walk upward from
     `gk-forge/tools/seedsmith/seedsmith` matched "legacy" AT gk-forge and stopped one directory short of
     the workspace root. From that module `content_root()` returned gk-forge rather than
-    `gk-data/packs/fusion`, `core_root()` returned gk-forge rather than gk-core, and `workspace_root()` -
+    `gk-data/packs/sunpetal`, `core_root()` returned gk-forge rather than gk-core, and `workspace_root()` -
     the accessor whose whole job is the directory holding `docs/` and `tasks/` - returned gk-forge,
     which holds neither.
 
@@ -148,7 +148,7 @@ def _sibling(start: Path | None, env: str, name: str) -> Path:
 
 
 def content_root(start: Path | None = None) -> Path:
-    """Root that repo-relative content paths (gk-data/packs/fusion/data/seed, gk-data/packs/fusion/data/generated) resolve from."""
+    """Root that repo-relative content paths (gk-data/packs/sunpetal/data/seed, gk-data/packs/sunpetal/data/generated) resolve from."""
     if (p := _env("KEEPVERSE_CONTENT_ROOT")) is not None:
         return p
     kind, d = _layout(_start(start))
@@ -374,10 +374,10 @@ def owned_path(rel: str, start: Path | None = None) -> Path:
     and `data/seed/creatures/_registry/families.v1.json` - 4+4+72 bytes, stray output of
     `adapters/creatures/generate_families.py` run against the wrong repository):
 
-        owning_base("data/seed")                                 -> gk-data/packs/fusion   right
+        owning_base("data/seed")                                 -> gk-data/packs/sunpetal   right
         owning_base("data/seed/creatures/_registry/families.v1.json")
-                                                                   -> gk-data/packs/fusion   right
-        owning_base("data/seed/passive-tree/plan/might.v1.json")   -> gk-data/packs/fusion   right
+                                                                   -> gk-data/packs/sunpetal   right
+        owning_base("data/seed/passive-tree/plan/might.v1.json")   -> gk-data/packs/sunpetal   right
         owning_base("data/tuning/creature-threat.v2.json")         -> gk-core                 right
 
     Those 80 bytes were not cosmetic. While they existed, `owning_base("data/seed")` answered **gk-forge**, and
@@ -394,7 +394,7 @@ def owned_path(rel: str, start: Path | None = None) -> Path:
 def seed_root(start: Path | None = None) -> Path:
     """`data/seed` inside the content pack, or a path that does not exist when the pack is absent.
 
-    `data/seed` LIVES inside the pack - `content_root()` is `<workspace>/gk-data/packs/fusion` and `data/seed`
+    `data/seed` LIVES inside the pack - `content_root()` is `<workspace>/gk-data/packs/sunpetal` and `data/seed`
     is beneath it - so the pack root answers the directory question by construction, with no proxy file and no
     index scan.
 
