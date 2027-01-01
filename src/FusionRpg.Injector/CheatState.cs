@@ -31,68 +31,13 @@ public static class CheatState
     public static StatsConfig LocalStats { get; } = new();
     /// <summary>Shared StatSystem — plugins compose Y0 + Xi → Y. Cheats feed cheat.scale / cheat.absolute only.</summary>
     public static StatSystem Stats { get; } = StatSystemBootstrap.CreateDefault();
-    static ActorHub? _actorHub;
-    /// <summary>Derived snapshot compose — wraps Stats; Writer uses AppliedCombat. class-system-todo.md
-    /// P1.10 (2026-08-26): now fed by <see cref="PowerIndex"/> — was constructed via a field
-    /// initializer, which forced <c>PowerTuningHub.Tuning</c> (throws before
-    /// <c>RpgHost.Initialize</c>'s <c>Configure</c> call) the moment ANY static member of
-    /// <see cref="CheatState"/> was first touched. Lazy, same pattern as <see cref="PowerIndex"/>
-    /// itself, so first evaluation happens on first actual stat resolve rather than at class-load.</summary>
-    /// <summary>class-system-todo.md P2.4 (2026-08-27): now also passes AptitudeTuningHub.Tuning, so
-    /// the overlay's aptitude resolve is actually live. aura-skill T5 (W1, 2026-08-30): the stale half
-    /// of this comment — "allocation defaults to Empty, P6's AllocationStore doesn't exist yet" — is
-    /// corrected here rather than left to rot: AllocationStore (`RpgStore.LoadAllocation`) has existed
-    /// and been tested since point-economy landed, it simply had zero production callers until
-    /// <see cref="CommanderAllocationSource"/> below became the first one. Exercised through the real
-    /// ActorHub.Register seam, exactly as spec-aptitude-resolve.md §2 requires ("via
-    /// ActorHub.Register", not merely capable of it). Both hosts already call
-    /// AptitudeTuningHub.Configure at startup (P2.3), so this read is safe by the time anything
-    /// touches ActorHub.</summary>
-    public static ActorHub ActorHub => _actorHub ??= ActorHubBootstrap.CreateDefault(
-        Stats, powerIndex: PowerIndex, aptitudeTuning: FusionRpg.Core.Stats.Aptitudes.AptitudeTuningHub.Tuning,
-        // species-build `allocation-transport` (module 6): was CommanderAllocation.Resolve directly;
-        // now routed through SpeciesAllocation, which builds ONE AptitudeAllocation object carrying
-        // the SAME cached commander allocation alongside whichever species this ctx's (Side, TypeId)
-        // resolves to. species-progression step 6.1 (spec-species-layer-delivery.md, R2/R16) rewrites
-        // what happens next: AptitudeResolver.Resolve no longer treats this as "one merged share" --
-        // it resolves EACH AllocationScope this object holds points in ALONE (ShareWithinScope), then
-        // concatenates every scope's own contributions. The object built here is still one merge; the
-        // resolve of it is now per-layer, never a single combined share.
-        aptitudeAllocation: SpeciesAllocation.Resolve,
-        // The lawn's `stat.derived` consumer (decisions.md "Derived-write lawn executor", 2026-08-30).
-        // Registering it here is what lets the AtomKindRegistry Lawn cell be `Full` without recreating
-        // D6's "binds accepted, nothing applied" state.
-        // Fully qualified on purpose: a bare `Stats.` here is ambiguous with this class's own
-        // `Stats` StatSystem property.
-        //
-        // lawn-tree-hydrate (T13): merges in the cached commander-scope shared-tree atoms alongside
-        // the live-grant reader above — two independent Hub combat writers, one delegate, neither
-        // shadowing the other (a node granting the same channel as a live grant folds via the SAME
-        // DerivedComposer both already feed, never a second private sum).
-        boundDerivedAtoms: ctx =>
-            FusionRpg.Injector.Stats.GrantedDerivedAtoms.For(ctx)
-                .Concat(FusionRpg.Injector.Stats.TreeBoundAtomsCache.For(ctx))
-                .ToList(),
-        // mechanism-wiring G1's injector half (spec-mechanism-wiring.md §4.1): registers the fourth
-        // IActorStatSubsystem so a status's own `stat.<combat.*|status.*>.<op>` writes reach the
-        // composed value instead of landing in the primary bag no subsystem reads. Additive next to
-        // boundDerivedAtoms above — same opt-in shape, same fully-qualified-on-purpose reason.
-        statusDerivedMods: FusionRpg.Injector.Stats.StatusDerivedMods.For,
-        // lawn-combat-wire T12a (spec-basic-attack-cost.md wire 2): the injector's Hub never opted
-        // into ResourceBaselineSubsystem before this line, so `resource.max.*`/`resource.regen.*`
-        // resolved to 0 for every lawn actor -- indistinguishable from this whole feature's own bug.
-        // Sole prior `true` caller was UniqueActorHubCompose.cs (Server's cold /sheet compose); this
-        // is the injector's own opt-in, from the SAME already-shipped ResourceBaselineSubsystem/
-        // BattleRuleset.BaseResourceMax/BaseResourceRegen -- never a second seed mechanism.
-        seedResourceBaseline: true,
-        // species-progression step 6.2 (SP6.2 built the subsystem; this wiring is SP6.4): delivers 1a
-        // (species-passive core) + 1b (a fusion pick) rows through the ONE registered
-        // SpeciesLayerSubsystem, replacing nothing today (the old aptitude-allocation species term
-        // this same ctx also resolves via SpeciesAllocation above is untouched until step 6.3).
-        speciesLayers: SpeciesLayer.Resolve);
+    static LawnActorHost? _actorHub;
+    /// <summary>The one place a lawn entity's numbers are made; the writer applies its AppliedCombat. Lazy:
+    /// the tuning it reads is configured in <c>RpgHost.Initialize</c>, after this class can be first touched.</summary>
+    public static LawnActorHost ActorHub => _actorHub ??= new LawnActorHost(Stats, new LawnBoard());
 
     /// <summary>aura-skill T5 (W1): cached commander-scope allocation — <see cref="ActorHub"/>'s
-    /// hot-path <c>aptitudeAllocation</c> delegate reads only this cache, never the server
+    /// hot path reads only this cache, never the server
     /// (`CommanderAllocationSource`'s own doc comment). Populated by
     /// <see cref="ApplyCommanderAllocation"/>, called from <c>RpgClient.RefreshCommanderAllocationAsync</c>
     /// at session start and on the server's <c>"AptitudesUpdated"</c> SignalR broadcast — never on a
@@ -124,12 +69,9 @@ public static class CheatState
     /// <summary>Edge-triggered sync of <see cref="CommanderAllocation"/> hot-path cache — match
     /// start/end and allocation poll, never per stat resolve.
     ///
-    /// <para>`species-build` T0.1/T0.2: `AptitudeSubsystem`'s per-entity memo needs no explicit
-    /// invalidation from here — it self-corrects by checking the allocation's own object reference on
-    /// every read, so `CommanderAllocation.Refresh()` replacing `_cached` with a new instance is
-    /// already sufficient (see that type's own doc comment for why an earlier draft's explicit-bump
-    /// design was wrong: it could not cover a Core-only caller that never goes through
-    /// `CheatState`).</para></summary>
+    /// <para>The actor host keeps the lines it computed until the allocation object itself changes, so
+    /// `CommanderAllocation.Refresh()` replacing `_cached` with a new instance is all the invalidation it
+    /// needs.</para></summary>
     internal static void RefreshCommanderAllocationCache() => CommanderAllocation.Refresh();
 
     // ---- species-build `allocation-transport` (module 6) --------------------------------------
@@ -226,8 +168,8 @@ public static class CheatState
     /// reordering's own point, it's a warning fix, not a behavior fix).</summary>
     static readonly StatContext DummyStatContextForCommanderRead = new();
 
-    /// <summary>Commander merged with whichever species this ctx resolves to — the ONE place
-    /// `ActorHub`'s `aptitudeAllocation` delegate reads. A `LawnElementIndex` not yet configured is
+    /// <summary>Commander merged with whichever species this ctx resolves to — what <see cref="LawnBoard.Aptitudes"/>
+    /// answers. A `LawnElementIndex` not yet configured is
     /// reported once per call (via <c>RpgHost.Log.Warning</c>, matching <c>LawnElementResolverHost</c>'s
     /// own reporting convention) rather than silently resolving commander-only forever.</summary>
     public static readonly FusionRpg.Core.Stats.Aptitudes.SpeciesAllocationSource SpeciesAllocation = new(
@@ -293,7 +235,7 @@ public static class CheatState
         Stats.Invalidate();
     }
 
-    /// <summary>The `ctx -> 1a+1b rows` resolution `ActorHub`'s `speciesLayers` delegate reads —
+    /// <summary>The `ctx -> 1a+1b rows` resolution behind <see cref="LawnBoard.SpeciesLayers"/> —
     /// mirrors <see cref="SpeciesAllocation"/>'s own construction exactly, reusing the SAME species
     /// lookup and the SAME Bound-specimen delegates (`ResolveSpeciesLookup`, `ResolveBoundInstanceId`,
     /// `TryGetSpecimenEmpire`) rather than a second copy of either.</summary>

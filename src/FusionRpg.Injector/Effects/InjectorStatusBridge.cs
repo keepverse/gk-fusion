@@ -6,7 +6,7 @@ using FusionRpg.Bridge.Stats;
 
 namespace FusionRpg.Injector.Effects;
 
-/// <summary>Bridge ActorHub derived resolve for StatusRuntime L2b.</summary>
+/// <summary>Bridge the actor host's derived numbers for StatusRuntime L2b.</summary>
 public static class InjectorStatusBridge
 {
     public static StatusRuntime CreateRuntime()
@@ -29,9 +29,9 @@ public static class InjectorStatusBridge
         ResolveDerivedWithContributions(string? entityPtr, bool attackerLess)
     {
         if (!TryBuildContext(entityPtr, attackerLess, out var ctx, out var pinned))
-            return (pinned ?? ActorDerivedSnapshot.AttackerLess(), DerivedContributionBag.From(Array.Empty<DerivedModifier>()));
+            return (pinned ?? ActorDerivedSnapshot.AttackerLess(), DerivedContributionBag.Empty);
         if (pinned is not null)
-            return (pinned, DerivedContributionBag.From(Array.Empty<DerivedModifier>()));
+            return (pinned, DerivedContributionBag.Empty);
         return CheatState.ActorHub.ResolveDerivedWithContributions(ctx!);
     }
 

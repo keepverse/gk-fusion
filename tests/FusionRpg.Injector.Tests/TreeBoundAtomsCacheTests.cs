@@ -41,7 +41,7 @@ public class TreeBoundAtomsCacheTests
         };
         TreeBoundAtomsCache.Apply(atoms);
 
-        // Universal, not per-entity (commander scope, same as TreeBoundAtoms.ForPlayer itself) --
+        // Universal, not per-entity (commander scope, same as OpenTreeNodes.Of itself) --
         // two different StatContexts must see the SAME cached list.
         var a = TreeBoundAtomsCache.For(new StatContext { PlayerId = 1, Side = StatSide.Plant });
         var b = TreeBoundAtomsCache.For(new StatContext { PlayerId = 1, Side = StatSide.Zombie });
