@@ -30,7 +30,8 @@ This repo is the **one** exception: it is meaningless without Plants vs. Zombies
 and it always will be. Every other repo must build, run and make sense with the
 host game absent.
 
-## Status
+The injector projects compile only with a real game install; see the workspace's developer setup.
 
-Empty. Not staged yet. Note that this repo's projects need a real game pack to
-compile — a cell is only buildable against the pack it fingerprints.
+## Contributing
+
+Issues and pull requests are welcome: [contributing guide](https://github.com/keepverse/gestatome-workspace/blob/main/CONTRIBUTING.md).

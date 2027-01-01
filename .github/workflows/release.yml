@@ -83,28 +83,11 @@ jobs:
           repository: keepverse/gk-workflow
           path: gk-workflow
 
-      # gk-data is checked out with a deploy key. The generated-seed guard and the guard runner both
-      # read it, so an absent key is a named refusal that throws BEFORE any guard runs — the job
-      # fails closed rather than passing a subset of its declared coverage while reporting the whole
-      # list. This is gk-core/ci.yml's gate, carried unchanged rather than reworded.
-      - name: Refuse without the private-content key
-        shell: pwsh
-        env:
-          DATA_KEY: ${{ secrets.KEEPVERSE_DATA_SSH_KEY }}
-        run: |
-          if ([string]::IsNullOrWhiteSpace($env:DATA_KEY)) {
-            throw ("this release needs secrets.KEEPVERSE_DATA_SSH_KEY to check out the gk-data " +
-                   "pack. The guard catalog reads gk-data/packs/sunpetal/data/**. This gate fails closed " +
-                   "rather than skipping it.")
-          }
-
+      # The generated-seed guard and the guard runner both read gk-data.
       - name: Checkout gk-data (content packs)
         uses: actions/checkout@v4
         with:
           repository: keepverse/gk-data
-          # A read-only deploy key of gk-data: it opens that one repository and cannot push.
-          ssh-key: ${{ secrets.KEEPVERSE_DATA_SSH_KEY }}
-          persist-credentials: false
           path: gk-data
 
       # The standing refusal for the class of defect the split left in this file, running INSIDE the
