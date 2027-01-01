@@ -121,7 +121,7 @@ class TempTreeMixin(unittest.TestCase):
                 raise dp.Refusal(stage, f"stubbed failure in {stage}", "detail")
             if create_artifacts and stage == "injector_build":
                 _fabricate(self.slot / "Mods",
-                           (dp.MELON39_INJECTOR_DLL, "FusionRpg.Core.dll"))
+                           (dp.MELON39_INJECTOR_DLL, "FusionRpg.Core.dll", "Keepverse.Actor.dll"))
             if create_artifacts and stage == "server_publish":
                 _fabricate(self.repo / "dist" / "FusionRpg.Server", ("FusionRpg.Server.exe",))
             return subprocess.CompletedProcess(args, 0, "", "")
@@ -319,7 +319,7 @@ class TestFreshness(TempTreeMixin):
         os.utime(cs, (now - cs_age, now - cs_age))
         plugins = self.slot / "Mods"
         plugins.mkdir(parents=True, exist_ok=True)
-        for dll in (dp.MELON39_INJECTOR_DLL, "FusionRpg.Core.dll"):
+        for dll in (dp.MELON39_INJECTOR_DLL, "FusionRpg.Core.dll", "Keepverse.Actor.dll"):
             target = plugins / dll
             target.write_bytes(b"dll")
             os.utime(target, (now - dll_age, now - dll_age))

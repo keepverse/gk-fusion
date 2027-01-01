@@ -567,7 +567,7 @@ def deploy(config: Config) -> dict:
             run(["dotnet", "build", str(config.injector_proj), "-c", "Release",
                  f"-p:GameDir={config.game_dir}", f"-p:GameProfile={config.game_profile}"],
                 stage="injector_build", timeout=BUDGETS["injector_build"], log=log)
-        for required in (config.injector_dll, "FusionRpg.Core.dll"):
+        for required in (config.injector_dll, "FusionRpg.Core.dll", "Keepverse.Actor.dll"):
             if not (config.plugin_dir / required).exists():
                 raise Refusal("injector_build", f"{required} missing after build: {config.plugin_dir}",
                               "the build reported success but produced no artifact")
@@ -584,7 +584,8 @@ def deploy(config: Config) -> dict:
                               ("FusionRpg.Injector", "FusionRpg.Contracts", "FusionRpg.Core",
                                "FusionRpg.CheatCore")] + [host_root]
             core_roots = [CORE_ROOT / "src" / n for n in ("FusionRpg.Core", "FusionRpg.Contracts")]
-            for dll, roots in ((config.injector_dll, injector_roots), ("FusionRpg.Core.dll", core_roots)):
+            for dll, roots in ((config.injector_dll, injector_roots), ("FusionRpg.Core.dll", core_roots),
+                               ("Keepverse.Actor.dll", [CORE_ROOT / "src" / "Keepverse.Actor"])):
                 newest = newest_source(roots)
                 if newest is None:
                     continue

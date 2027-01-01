@@ -549,7 +549,7 @@ public partial class MainWindow : FluentWindow
         }
 
         var confirmBody = probe.Host is { IsSharedPluginDirectory: true }
-            ? "Remove only FusionRpg files (FusionRpg.*.dll + fusionrpg.cfg) from shared Mods?\n\n" +
+            ? "Remove only FusionRpg files (FusionRpg.*.dll, Keepverse.*.dll + fusionrpg.cfg) from shared Mods?\n\n" +
               "Other Melon mods in Mods\\ are kept.\n" +
               "Save databases next to the server are kept unless you delete Server\\data yourself."
             : "Remove FusionRpg plugin DLLs from:\n" + probe.PluginDir + "\n\n" +
