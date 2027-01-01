@@ -172,14 +172,14 @@ public class MelonHostGapTests
         File.WriteAllText(Path.Combine(pack, "Server", "wwwroot", "index.html"), "x");
         // The server's content trees are part of the layout contract (PlayerPackProbe.RequiredContentDirs,
         // CS-F2): a pack without them boots on the code fallback.
-        Directory.CreateDirectory(Path.Combine(pack, "Server", "data", "seed"));
+        Directory.CreateDirectory(Path.Combine(pack, "Server", "packs", "sunpetal", "data", "seed"));
         Directory.CreateDirectory(Path.Combine(pack, "Server", "data", "tuning"));
         // CS-F3 (owner ruling 2026-09-23) added this third tree to `PlayerPackProbe.RequiredContentDirs`
         // (`Server/data/generated/creatures` — the concrete species tree ships, and the boot self-heals the
         // roster from it once). The ruling updated the sibling fixture (`PlayerPackProbeTests.cs:89`, which
         // also asserts this very message at `:61`) and missed this one, which is why the layout step below
         // reported it missing and CI ran red. One line, copied from the sibling.
-        Directory.CreateDirectory(Path.Combine(pack, "Server", "data", "generated", "creatures"));
+        Directory.CreateDirectory(Path.Combine(pack, "Server", "packs", "sunpetal", "data", "generated", "creatures"));
         File.WriteAllText(Path.Combine(pack, "loader-manifest.json"), "{}");
         File.WriteAllText(Path.Combine(pack, "PLAYERS.txt"), "x");
         File.WriteAllText(Path.Combine(pack, "LICENSE"), "x");

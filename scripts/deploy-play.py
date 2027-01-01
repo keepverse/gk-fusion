@@ -235,6 +235,10 @@ class Log:
             self._handle.close()
 
 
+#: The content packs a PvZ Fusion deploy runs on: the host game supplies sunpetal's creatures.
+PLAY_PACKS = "sunpetal"
+
+
 def run(args: list[str], *, stage: str, timeout: float, log: Log, cwd: Path | None = None,
         env: dict[str, str] | None = None, check: bool = True) -> subprocess.CompletedProcess:
     """Run a child with a HARD timeout. On expiry, kill its whole tree and refuse by name."""
@@ -544,7 +548,8 @@ def deploy(config: Config) -> dict:
             npm = _npm()
             if not (web / "node_modules").exists():
                 run([npm, "install"], stage="web_build", timeout=BUDGETS["web_build"], log=log, cwd=web)
-            run([npm, "run", "build"], stage="web_build", timeout=BUDGETS["web_build"], log=log, cwd=web)
+            run([npm, "run", "build"], stage="web_build", timeout=BUDGETS["web_build"], log=log, cwd=web,
+                env={"KEEPVERSE_PACKS": PLAY_PACKS})
 
         stage("FE mirror (index.html hash proven)")
         if wwwroot_src.exists():
@@ -610,7 +615,8 @@ def deploy(config: Config) -> dict:
         else:
             run(["dotnet", "publish",
                  str(CORE_ROOT / "src" / "FusionRpg.Server" / "FusionRpg.Server.csproj"),
-                 "-c", "Release", "-o", str(server_out), "--nologo", "-v", "q"],
+                 "-c", "Release", "-p:KeepversePacks=" + PLAY_PACKS,
+                 "-o", str(server_out), "--nologo", "-v", "q"],
                 stage="server_publish", timeout=BUDGETS["server_publish"], log=log)
             if not server_exe.exists():
                 raise Refusal("server_publish", f"server exe missing after publish: {server_exe}")

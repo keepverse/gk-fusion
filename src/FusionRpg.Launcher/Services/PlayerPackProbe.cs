@@ -55,12 +55,12 @@ public sealed class PlayerPackProbe
     /// </summary>
     static readonly string[] RequiredContentDirs =
     {
-        Path.Combine("Server", "data", "seed"),
+        Path.Combine("Server", "packs", "sunpetal", "data", "seed"),
         Path.Combine("Server", "data", "tuning"),
         // Owner ruling 2026-09-23 (CS-F3): the concrete species tree ships, and the boot self-heals the
         // roster from it once (`SpeciesImportRunner.RunSelfHealing`). Without it a fresh install cannot
         // boot at all — `CreatureSpeciesCatalog.Configure` throws on an empty roster.
-        Path.Combine("Server", "data", "generated", "creatures")
+        Path.Combine("Server", "packs", "sunpetal", "data", "generated", "creatures")
     };
 
     static bool HasInjectorDrop(string packDir)

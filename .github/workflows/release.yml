@@ -94,7 +94,7 @@ jobs:
         run: |
           if ([string]::IsNullOrWhiteSpace($env:DATA_KEY)) {
             throw ("this release needs secrets.KEEPVERSE_DATA_SSH_KEY to check out the private gk-data " +
-                   "pack. The guard catalog reads gk-data/packs/fusion/data/**. This gate fails closed " +
+                   "pack. The guard catalog reads gk-data/packs/sunpetal/data/**. This gate fails closed " +
                    "rather than skipping it.")
           }
 

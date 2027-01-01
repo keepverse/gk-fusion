@@ -66,7 +66,7 @@
          the same way data/tuning/ already reaches this same folder. Excludes the two underscore-
          prefixed aggregate files (_species-build-plan.json, _fusion-recipes.json) — neither is a
          per-species ConcreteSpecies row the reader can parse. -->
-    <Content Include="$(GkDataRoot)packs\fusion\data\generated\creatures\*.json" Exclude="$(GkDataRoot)packs\fusion\data\generated\creatures\_*.json">
+    <Content Include="$(GkDataRoot)packs\sunpetal\data\generated\creatures\*.json" Exclude="$(GkDataRoot)packs\sunpetal\data\generated\creatures\_*.json">
       <Link>data\generated\creatures\%(Filename)%(Extension)</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
@@ -75,17 +75,17 @@
          DataCommanderDirectory.Parse), and neither host copied them, so a fresh game install crashed
          with DirectoryNotFoundException on 'data/seed/commanders/_registry/default-commanders.v1.json'
          before this Content item existed (found live 2026-09-20, B27/BP4 live-qa probe). -->
-    <Content Include="$(GkDataRoot)packs\fusion\data\seed\dungeon\_registry\*.json">
+    <Content Include="$(GkDataRoot)packs\sunpetal\data\seed\dungeon\_registry\*.json">
       <Link>data\seed\dungeon\_registry\%(Filename)%(Extension)</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="$(GkDataRoot)packs\fusion\data\seed\commanders\_registry\*.json">
+    <Content Include="$(GkDataRoot)packs\sunpetal\data\seed\commanders\_registry\*.json">
       <Link>data\seed\commanders\_registry\%(Filename)%(Extension)</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <!-- identity-rename T12: the commander registry names its antagonist by token, so the
          injector resolves it through the lead-names registry beside the plugin. -->
-    <Content Include="$(GkDataRoot)packs\fusion\data\seed\narrative\_registry\*.json">
+    <Content Include="$(GkDataRoot)packs\sunpetal\data\seed\narrative\_registry\*.json">
       <Link>data\seed\narrative\_registry\%(Filename)%(Extension)</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>

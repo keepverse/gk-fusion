@@ -37,7 +37,7 @@
          Those classes were a duplicate of FusionRpg.Core.Workspace.KeepverseRoots, which is PUBLIC and
          which this repository already references. Four test helpers here named their resolver
          `RepoRoot()` while returning the gk-data CONTENT PACK, which is how this repository's own
-         tools/ tree came to be looked up under gk-data/packs/fusion/. Those call sites now name the
+         tools/ tree came to be looked up under gk-data/packs/sunpetal/. Those call sites now name the
          accessor they mean - KeepverseRoots.Forge() for this repository's generators,
          KeepverseRoots.Core() for gk-core's sources - and five of them were dead assignments that
          forced a pack resolution for a variable nobody read.

@@ -56,9 +56,9 @@ public class PlayerPackProbeTests
             Assert.False(result.Ok);
             var layout = result.Steps.First(s => s.Name == "layout");
             Assert.False(layout.Ok);
-            Assert.Contains(Path.Combine("Server", "data", "seed"), layout.Message, StringComparison.OrdinalIgnoreCase);
+            Assert.Contains(Path.Combine("Server", "packs", "sunpetal", "data", "seed"), layout.Message, StringComparison.OrdinalIgnoreCase);
             Assert.Contains(Path.Combine("Server", "data", "tuning"), layout.Message, StringComparison.OrdinalIgnoreCase);
-            Assert.Contains(Path.Combine("Server", "data", "generated", "creatures"), layout.Message, StringComparison.OrdinalIgnoreCase);
+            Assert.Contains(Path.Combine("Server", "packs", "sunpetal", "data", "generated", "creatures"), layout.Message, StringComparison.OrdinalIgnoreCase);
         }
         finally
         {
@@ -84,9 +84,9 @@ public class PlayerPackProbeTests
         {
             // The content trees the server resolves beside its exe at boot. The pack layout
             // requires them; PlayerPackProbe.RequiredContentDirs carries the why.
-            Directory.CreateDirectory(Path.Combine(pack, "Server", "data", "seed"));
+            Directory.CreateDirectory(Path.Combine(pack, "Server", "packs", "sunpetal", "data", "seed"));
             Directory.CreateDirectory(Path.Combine(pack, "Server", "data", "tuning"));
-            Directory.CreateDirectory(Path.Combine(pack, "Server", "data", "generated", "creatures"));
+            Directory.CreateDirectory(Path.Combine(pack, "Server", "packs", "sunpetal", "data", "generated", "creatures"));
         }
 
         File.WriteAllText(Path.Combine(pack, "FusionRpg.Launcher.exe"), "launcher");

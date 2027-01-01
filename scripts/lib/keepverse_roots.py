@@ -40,7 +40,7 @@ import os
 from pathlib import Path
 
 PACK_ENV = "KEEPVERSE_PACK"
-DEFAULT_PACK = "fusion"  # structural: the pack the current corpus ships as (decision D7)
+CORPUS_PACK = "sunpetal"  # the full corpus generators write and guards read; a host loads KEEPVERSE_PACKS instead
 
 
 class RootNotFound(RuntimeError):
@@ -154,7 +154,7 @@ def content_root(start: Path | None = None) -> Path:
     kind, d = _layout(_start(start))
     if kind == "legacy":
         return d
-    pack = d / "gk-data" / "packs" / os.environ.get(PACK_ENV, DEFAULT_PACK)
+    pack = d / "gk-data" / "packs" / os.environ.get(PACK_ENV, CORPUS_PACK)
     if not pack.is_dir():
         raise RootNotFound(f"content pack {pack} does not exist")
     return pack
