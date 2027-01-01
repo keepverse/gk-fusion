@@ -151,7 +151,7 @@ public static class EntityStatWriter
             // p.theShieldHealth = ClampToInt32Reporting(y.PlantShield, "plant.shield", source);
             // attackCountdown/produceCountdown share the interval floor's structural reason (driven
             // to zero or below is the same divide-by-zero / infinite-fire-rate risk) but compose
-            // unconditionally — see StatComposer.IntervalAlways's own doc comment.
+            // unconditionally.
             p.thePlantAttackCountDown = (float)y.AttackCountdown;
             p.thePlantProduceCountDown = (float)y.ProduceCountdown;
             // Unguarded by design (§2b, decided 2026-09-03): an adder is a signed delta, so a

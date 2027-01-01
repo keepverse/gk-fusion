@@ -824,7 +824,7 @@ public sealed class RpgClient
     /// <summary>lawn-tree-hydrate (T13): the transport half of the tree bound-atoms delegate
     /// <c>CheatState.ActorHub</c> needs. Mirrors <see cref="RefreshCommanderAllocationAsync"/>'s own
     /// shape exactly (same current-player lookup, same try/catch-to-LastError) — the Injector has no
-    /// SQL store, so <c>TreeBoundAtoms.ForPlayer</c> (SQL-backed) cannot run in-process; this reads
+    /// SQL store, so <c>OpenTreeNodes.Of</c> (SQL-backed) cannot run in-process; this reads
     /// the one HTTP round trip the Server exposes for it,
     /// <c>GET /api/passive-tree/bound-atoms/{playerId}</c>, rather than shipping tuning JSON and a
     /// store into the injector. Called at session start (<see cref="StartAsync"/>), on reconnect, and

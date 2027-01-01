@@ -392,7 +392,7 @@ public static class EntityApply
                 ["ctxPlayerId"] = ctx.PlayerId ?? -1,
                 ["currentPlayerId"] = CheatState.CurrentPlayerId,
                 ["theta"] = CheatState.PowerIndex.ActorIndex(ctx),
-                ["subsystems"] = string.Join(",", CheatState.ActorHub.Subsystems.Select(s => s.SubsystemId)),
+                ["subsystems"] = string.Join(",", CheatState.ActorHub.ContributorIds),
                 ["primaryHp"] = resolved.RuntimePrimary.Hp,
                 ["primaryMaxHp"] = resolved.RuntimePrimary.MaxHp,
                 ["primaryAtk"] = resolved.RuntimePrimary.Atk,
@@ -402,7 +402,7 @@ public static class EntityApply
                 ["appliedHp"] = resolved.AppliedCombat.Hp,
                 ["appliedMaxHp"] = resolved.AppliedCombat.MaxHp,
                 // `appliedAtk` and `primaryAtk` are now always equal: `progression.bonus.atk` was retired
-                // 2026-09-18 (solid-enforcement `retire-atk` R4), so `ActorHub.MergeAppliedCombat` no
+                // 2026-09-18 (solid-enforcement `retire-atk` R4), so `EntityFinal.WithBonuses` no
                 // longer adds a bonus atk term. Both fields stay — the trace's SHAPE is a contract the
                 // probe reads, and `bonusAtk`/`bonusAtkContribs` were the only retired pair.
                 ["appliedAtk"] = resolved.AppliedCombat.Atk,

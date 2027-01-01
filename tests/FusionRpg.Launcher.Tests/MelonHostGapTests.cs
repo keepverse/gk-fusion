@@ -14,11 +14,12 @@ public class MelonHostGapTests
         File.WriteAllText(Path.Combine(mods, "ForeignMod.dll"), "x");
         File.WriteAllText(Path.Combine(mods, "FusionRpg.Injector.MelonLoader.dll"), "x");
         File.WriteAllText(Path.Combine(mods, "FusionRpg.Core.dll"), "x");
+        File.WriteAllText(Path.Combine(mods, "Keepverse.Actor.dll"), "x");
         File.WriteAllText(Path.Combine(mods, MelonLoaderHost.CfgFileName), "ServerUrl=http://127.0.0.1:5088");
         try
         {
             var n = new PluginInstaller().UninstallPlugin(mods, ModLoaderHosts.MelonLoader);
-            Assert.Equal(3, n);
+            Assert.Equal(4, n);
             Assert.True(File.Exists(Path.Combine(mods, "ForeignMod.dll")));
             Assert.False(File.Exists(Path.Combine(mods, "FusionRpg.Injector.MelonLoader.dll")));
             Assert.False(File.Exists(Path.Combine(mods, MelonLoaderHost.CfgFileName)));

@@ -87,7 +87,8 @@ public sealed class MelonLoaderHost : IModLoaderHost
     {
         if (string.IsNullOrEmpty(fileName)) return false;
         if (fileName.Equals(CfgFileName, StringComparison.OrdinalIgnoreCase)) return true;
-        return fileName.StartsWith("FusionRpg.", StringComparison.OrdinalIgnoreCase);
+        return fileName.StartsWith("FusionRpg.", StringComparison.OrdinalIgnoreCase)
+            || fileName.StartsWith("Keepverse.", StringComparison.OrdinalIgnoreCase);
     }
 
     public string? LogPath(string gameFolder)

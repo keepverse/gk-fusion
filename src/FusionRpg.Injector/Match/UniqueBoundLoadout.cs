@@ -16,12 +16,11 @@ namespace FusionRpg.Injector.Match;
 /// `EntityStatWriter` entirely) at Bind time only — the very next ordinary `EntityApply.RunPlant`
 /// reapply (stat invalidation, PushScales, a status/effect tick) recomposes `AppliedCombat` from Hub
 /// + StatSystem with no memory of this override and silently reverts it. A grant lives in
-/// `EffectRuntime.Bag` and is re-read by `GrantedDerivedAtoms`/`AtomDerivedSubsystem` on every single
+/// `EffectRuntime.Bag` and is re-read by `GrantedDerivedAtoms` on every single
 /// resolve, so the bonus survives every future reapply the way any other Hub contribution does.</para>
 ///
 /// <para><b>Delta, not a literal set.</b> `progression.bonus.maxHp` is a `FlatSum` channel
-/// `ActorHub.MergeAppliedCombat` adds onto the StatSystem-resolved primary (same shape
-/// `RpgProgressionSubsystem`'s own leveling bonuses already use) — never an independent absolute.
+/// `EntityFinal.WithBonuses` adds onto the entity's own numbers — never an independent absolute.
 /// A loadout's `atk` key no longer grants anything: `progression.bonus.atk` was retired 2026-09-18
 /// (solid-enforcement `retire-atk` R4), so there is no channel left for it to feed. The key is still
 /// accepted (stored loadout JSON keeps parsing); it is simply inert.</para> The delta is computed once, from this ptr's
@@ -29,7 +28,7 @@ namespace FusionRpg.Injector.Match;
 /// "read live, reach target" behavior, just landed as a durable additive bonus instead of a transient
 /// overwrite.</para>
 ///
-/// <para><b>Current hp is a Funnel delta, not folded into the maxHp bonus.</b> `MergeAppliedCombat`
+/// <para><b>Current hp is a Funnel delta, not folded into the maxHp bonus.</b> `EntityFinal.WithBonuses`
 /// raises `Hp` by the SAME amount as `MaxHp` (a max-hp bonus heals by the bonus, matching every other
 /// progression-bonus consumer) — that alone cannot express "spawn already below the new max" the
 /// loadout's separate `hp` key asks for. A Funnel mutation (`channel=hp`, `mode` unset = add) is the
