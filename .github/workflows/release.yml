@@ -83,7 +83,7 @@ jobs:
           repository: keepverse/gk-workflow
           path: gk-workflow
 
-      # gk-data is PRIVATE and stays private. The generated-seed guard and the guard runner both
+      # gk-data is checked out with a deploy key. The generated-seed guard and the guard runner both
       # read it, so an absent key is a named refusal that throws BEFORE any guard runs — the job
       # fails closed rather than passing a subset of its declared coverage while reporting the whole
       # list. This is gk-core/ci.yml's gate, carried unchanged rather than reworded.
@@ -93,12 +93,12 @@ jobs:
           DATA_KEY: ${{ secrets.KEEPVERSE_DATA_SSH_KEY }}
         run: |
           if ([string]::IsNullOrWhiteSpace($env:DATA_KEY)) {
-            throw ("this release needs secrets.KEEPVERSE_DATA_SSH_KEY to check out the private gk-data " +
+            throw ("this release needs secrets.KEEPVERSE_DATA_SSH_KEY to check out the gk-data " +
                    "pack. The guard catalog reads gk-data/packs/sunpetal/data/**. This gate fails closed " +
                    "rather than skipping it.")
           }
 
-      - name: Checkout gk-data (private content pack)
+      - name: Checkout gk-data (content packs)
         uses: actions/checkout@v4
         with:
           repository: keepverse/gk-data
