@@ -138,7 +138,7 @@ public static class RpgHost
         // (T2.11, 2026-09-04) and the live-lawn/diff-test proof (Checkpoint 4; re-proven this session
         // via T8.5's mint-creature check) — so this host reads the same real committed tree the Server
         // already flipped to, via the Core-only path that never needs SQL: every
-        // gk-data/packs/fusion/data/generated/creatures/<SpeciesId>.json this project's own .csproj now copies alongside the
+        // gk-data/packs/sunpetal/data/generated/creatures/<SpeciesId>.json this project's own .csproj now copies alongside the
         // built mod, parsed by ConcreteSpeciesSeedReader and mapped by ConcreteSpeciesMapper — the
         // SAME mapper RpgStore.BuildCreatureSpeciesSnapshot() calls, proven field-for-field identical
         // against the real 829-species tree (ConcreteSpeciesSeedReaderTests). Throws loudly on a

@@ -44,7 +44,7 @@ public static class LawnElementResolverHost
     /// <para><b>2026-09-14, corrected same day (third defect, root cause of the live-inert symptom
     /// surviving the first two fixes):</b> the original version of this method used
     /// <c>typeId == 0</c> itself as the "board does not know this ptr" signal. That is wrong for this
-    /// game build: <c>gk-data/packs/fusion/data/generated/creatures/Peashooter.json</c> and <c>NormalZombie.json</c> are both
+    /// game build: <c>gk-data/packs/sunpetal/data/generated/creatures/Peashooter.json</c> and <c>NormalZombie.json</c> are both
     /// <c>"gameTypeId": 0</c> — real, ordinary, commonly-spawned creatures, not a "no entity" sentinel —
     /// confirmed live via `debug.spawn.plant`/`debug.spawn.zombie` events (`type:0,
     /// typeName:"Peashooter"` / `typeName:"NormalZombie"`). Every Peashooter and every NormalZombie was

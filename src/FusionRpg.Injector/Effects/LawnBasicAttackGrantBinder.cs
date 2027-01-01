@@ -44,7 +44,7 @@ namespace FusionRpg.Injector.Effects;
 /// check just repeats the same wrong answer, which is why <see cref="LawnCombatObserver"/> kept reading
 /// <c>actionTriggers=0</c> after the retry fix shipped. <see cref="LawnElementResolverHost.Resolve"/> now
 /// returns a real <c>Found</c> flag, decoupled from the numeric typeId — see its own doc for the live
-/// evidence (`gk-data/packs/fusion/data/generated/creatures/Peashooter.json` / `NormalZombie.json`, both
+/// evidence (`gk-data/packs/sunpetal/data/generated/creatures/Peashooter.json` / `NormalZombie.json`, both
 /// <c>gameTypeId: 0</c>).</para>
 /// </summary>
 public static class LawnBasicAttackGrantBinder
